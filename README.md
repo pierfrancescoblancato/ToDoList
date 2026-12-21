@@ -21,7 +21,7 @@ A Java task manager with a dark-themed Swing GUI (TaskFlow). It supports three k
 - Save to file in the background (separate thread) and load from file
 
 ### Tech stack
-Java 21 (the code uses pattern matching for `instanceof` and `switch` expressions) · Swing · `java.time` · IntelliJ IDEA project (`07_ToDoList.iml`)
+Java 21 (the code uses pattern matching for `instanceof` and `switch` expressions) · Swing · `java.time` · IntelliJ IDEA project
 
 ### Project structure
 ```
@@ -55,7 +55,7 @@ Java 21 (the code uses pattern matching for `instanceof` and `switch` expression
 - **File I/O** with `BufferedReader` and `BufferedWriter`
 
 ### Build and run
-Requires JDK 21 or newer. From the `src` folder:
+Requires JDK 21 or newer. Clone into a folder named `07_ToDoList` (`git clone https://github.com/pierfrancescoblancato/ToDoList.git 07_ToDoList`), then from its `src` folder:
 ```bash
 javac -d out $(find . -name "*.java")
 java -cp out Main
@@ -103,7 +103,7 @@ Un gestore di attività in Java con interfaccia grafica Swing a tema scuro (Task
 - Salvataggio su file in background (thread separato) e caricamento da file
 
 ### Tecnologie
-Java 21 (il codice usa il pattern matching di `instanceof` e le `switch` expression) · Swing · `java.time` · progetto IntelliJ IDEA (`07_ToDoList.iml`)
+Java 21 (il codice usa il pattern matching di `instanceof` e le `switch` expression) · Swing · `java.time` · progetto IntelliJ IDEA
 
 ### Struttura del progetto
 ```
@@ -137,7 +137,7 @@ Java 21 (il codice usa il pattern matching di `instanceof` e le `switch` express
 - **I/O su file** con `BufferedReader` e `BufferedWriter`
 
 ### Compilazione ed esecuzione
-Serve il JDK 21 o successivo. Dalla cartella `src`:
+Serve il JDK 21 o successivo. Clona in una cartella chiamata `07_ToDoList` (`git clone https://github.com/pierfrancescoblancato/ToDoList.git 07_ToDoList`), poi dalla sua cartella `src`:
 ```bash
 javac -d out $(find . -name "*.java")
 java -cp out Main
