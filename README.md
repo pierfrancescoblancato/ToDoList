@@ -7,9 +7,11 @@
 ## 🇬🇧 English
 
 ### Description
+
 A Java task manager with a dark-themed Swing GUI (TaskFlow). It supports three kinds of tasks (normal, urgent with a deadline, recurring with a frequency), and lets you add, remove, favorite and change the status of tasks. Tasks can be saved to and loaded from a text file, with saving done on a background thread. It uses custom exceptions, interfaces and inheritance.
 
 ### Features
+
 - Add tasks of three types: **TASK**, **URGENT** (with deadline) and **RECURRING** (with frequency)
 - Each task has a title, description, scheduled date and time, priority (`LOW`, `MEDIUM`, `HIGH`) and status (`PENDING`, `IN_PROGRESS`, `COMPLETED`)
 - Update the status of a task
@@ -21,9 +23,11 @@ A Java task manager with a dark-themed Swing GUI (TaskFlow). It supports three k
 - Save to file in the background (separate thread) and load from file
 
 ### Tech stack
-Java 21 (the code uses pattern matching for `instanceof` and `switch` expressions) · Swing · `java.time` · IntelliJ IDEA project (`07_ToDoList.iml`)
+
+Java 21 · Swing · `java.time`
 
 ### Project structure
+
 ```
 07_ToDoList/
 └── src/
@@ -47,24 +51,34 @@ Java 21 (the code uses pattern matching for `instanceof` and `switch` expression
         └── task                   # Saved tasks (text file)
 ```
 
-### Concepts used
+### Requirements
+
+JDK 21 or newer. IntelliJ IDEA is optional.
+
+### Installation and usage
+
+Clone into a folder named `07_ToDoList`, because the save path in the code depends on that name:
+
+```bash
+git clone https://github.com/pierfrancescoblancato/ToDoList.git 07_ToDoList
+cd 07_ToDoList/src
+javac -d ../../todolist-build $(find . -name "*.java")
+cd ../..
+java -cp todolist-build Main
+```
+
+### How it works
+
+#### Concepts used
+
 - **Inheritance and polymorphism**: `UrgentTask` and `RecurringTask` extend `Task`
 - **Interfaces**: `ToDoListManager` and `TaskFileManager` separate the contract from the implementation
 - **Custom unchecked exceptions** for duplicates, missing tasks and invalid titles
 - **Multithreading**: `FileSaveThread` saves in the background
 - **File I/O** with `BufferedReader` and `BufferedWriter`
 
-### Build and run
-Requires JDK 21 or newer. From the `src` folder:
-```bash
-javac -d out $(find . -name "*.java")
-java -cp out Main
-```
-Or open the project in IntelliJ IDEA and run `Main`.
+#### File format
 
-The file path is relative to the project's parent folder (`07_ToDoList/src/data/task`), so run the program from the folder that contains `07_ToDoList`, or change `FILENAME` in `TaskManagementFile.java`. The `data` folder must exist.
-
-### File format
 One task per line, fields separated by `;`:
 ```
 TASK;title;description;scheduledDateTime;priority;status;favorite
@@ -73,7 +87,8 @@ RECURRING;...;favorite;frequency
 ```
 Titles and descriptions must not contain `;`.
 
-### Known issues
+### Notes and known issues
+
 - **Duplicate detection does not work:** `Task.equals()` compares `scheduledDateTime` with `==`, which compares object references, not values. Use `Objects.equals(...)`. The same problem is in `UrgentTask` (`deadline`) and `RecurringTask` (`frequency`, a `String`).
 - **Saving appends to the file:** `FileWriter(FILENAME, true)` adds the whole list at the end each time, so the file fills up with duplicates (see the saved `task` file). Use `false` to overwrite.
 - **Loading urgent tasks:** `TaskManagementFile` reads the deadline from `p[3]` (the scheduled date) instead of `p[7]`. Every loaded urgent task gets its scheduled date as its deadline.
@@ -82,16 +97,19 @@ Titles and descriptions must not contain `;`.
 - **Task counter:** `Task.taskCount` only increases and does not go down when tasks are removed.
 
 ### License
-Educational project. Free to use and modify.
+
+Educational project.
 
 ---
 
 ## 🇮🇹 Italiano
 
 ### Descrizione
+
 Un gestore di attività in Java con interfaccia grafica Swing a tema scuro (TaskFlow). Supporta tre tipi di attività (normale, urgente con scadenza, ricorrente con frequenza) e permette di aggiungere, rimuovere, segnare come preferite e cambiare lo stato delle attività. Le attività si salvano e si caricano da un file di testo, con il salvataggio eseguito in un thread in background. Usa eccezioni personalizzate, interfacce ed ereditarietà.
 
 ### Funzionalità
+
 - Aggiunta di attività di tre tipi: **TASK**, **URGENT** (con scadenza) e **RECURRING** (con frequenza)
 - Ogni attività ha titolo, descrizione, data e ora pianificate, priorità (`LOW`, `MEDIUM`, `HIGH`) e stato (`PENDING`, `IN_PROGRESS`, `COMPLETED`)
 - Modifica dello stato di un'attività
@@ -103,9 +121,11 @@ Un gestore di attività in Java con interfaccia grafica Swing a tema scuro (Task
 - Salvataggio su file in background (thread separato) e caricamento da file
 
 ### Tecnologie
-Java 21 (il codice usa il pattern matching di `instanceof` e le `switch` expression) · Swing · `java.time` · progetto IntelliJ IDEA (`07_ToDoList.iml`)
+
+Java 21 · Swing · `java.time`
 
 ### Struttura del progetto
+
 ```
 07_ToDoList/
 └── src/
@@ -129,24 +149,34 @@ Java 21 (il codice usa il pattern matching di `instanceof` e le `switch` express
         └── task                   # Attività salvate (file di testo)
 ```
 
-### Concetti utilizzati
+### Requisiti
+
+JDK 21 o successivo. IntelliJ IDEA è facoltativo.
+
+### Installazione e avvio
+
+Clona in una cartella chiamata `07_ToDoList`, perché il percorso di salvataggio nel codice dipende da quel nome:
+
+```bash
+git clone https://github.com/pierfrancescoblancato/ToDoList.git 07_ToDoList
+cd 07_ToDoList/src
+javac -d ../../todolist-build $(find . -name "*.java")
+cd ../..
+java -cp todolist-build Main
+```
+
+### Come funziona
+
+#### Concetti utilizzati
+
 - **Ereditarietà e polimorfismo**: `UrgentTask` e `RecurringTask` estendono `Task`
 - **Interfacce**: `ToDoListManager` e `TaskFileManager` separano il contratto dall'implementazione
 - **Eccezioni personalizzate** (unchecked) per duplicati, attività non trovate e titoli non validi
 - **Multithreading**: `FileSaveThread` salva in background
 - **I/O su file** con `BufferedReader` e `BufferedWriter`
 
-### Compilazione ed esecuzione
-Serve il JDK 21 o successivo. Dalla cartella `src`:
-```bash
-javac -d out $(find . -name "*.java")
-java -cp out Main
-```
-Oppure apri il progetto in IntelliJ IDEA ed esegui `Main`.
+#### Formato del file
 
-Il percorso del file è relativo alla cartella che contiene il progetto (`07_ToDoList/src/data/task`), quindi avvia il programma dalla cartella che contiene `07_ToDoList`, oppure modifica `FILENAME` in `TaskManagementFile.java`. La cartella `data` deve esistere.
-
-### Formato del file
 Una attività per riga, campi separati da `;`:
 ```
 TASK;titolo;descrizione;dataOraPianificata;priorità;stato;preferita
@@ -155,7 +185,8 @@ RECURRING;...;preferita;frequenza
 ```
 Titoli e descrizioni non devono contenere `;`.
 
-### Problemi noti
+### Note e problemi noti
+
 - **Il rilevamento dei duplicati non funziona:** `Task.equals()` confronta `scheduledDateTime` con `==`, che confronta i riferimenti agli oggetti e non i valori. Usa `Objects.equals(...)`. Lo stesso problema c'è in `UrgentTask` (`deadline`) e `RecurringTask` (`frequency`, una `String`).
 - **Il salvataggio aggiunge in coda:** `FileWriter(FILENAME, true)` accoda l'intera lista ogni volta, quindi il file si riempie di duplicati (si vede nel file `task` salvato). Con `false` il file viene sovrascritto.
 - **Caricamento delle attività urgenti:** `TaskManagementFile` legge la scadenza da `p[3]` (la data pianificata) invece che da `p[7]`. Ogni attività urgente caricata riceve la data pianificata come scadenza.
@@ -164,4 +195,15 @@ Titoli e descrizioni non devono contenere `;`.
 - **Contatore delle attività:** `Task.taskCount` aumenta soltanto e non scende quando si rimuovono attività.
 
 ### Licenza
-Progetto didattico. Libero uso e modifica.
+
+Progetto didattico.
+
+---
+
+## Contacts · Contatti
+
+**Pierfrancesco Blancato**
+
+- 📧 Email: [pierfrancescoblancato@gmail.com](mailto:pierfrancescoblancato@gmail.com)
+- 💼 LinkedIn: [pierfrancesco-blancato](https://www.linkedin.com/in/pierfrancesco-blancato/)
+- 🐙 GitHub: [pierfrancescoblancato](https://github.com/pierfrancescoblancato)
