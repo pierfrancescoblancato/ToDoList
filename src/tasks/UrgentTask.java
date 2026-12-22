@@ -21,7 +21,7 @@ public class UrgentTask extends Task{
 
     @Override
     public String toString() {
-        return "URGENT;" + getTitle() + ";" + getDescription() + ";" +
+        return "URGENT;" + getTitle() + ";" + (getDescription() == null ? "" : getDescription()) + ";" +
                 getScheduledDateTime() + ";" + getPriority() + ";" +
                 getTaskStatus() + ";" + isFavorites() + ";" + getDeadline();
     }
@@ -30,7 +30,7 @@ public class UrgentTask extends Task{
     public boolean equals(Object o) {
         if (!(o instanceof UrgentTask that)) return false;
         if (!super.equals(o)) return false;
-        return deadline == that.deadline;
+        return Objects.equals(deadline, that.deadline);
     }
 
     @Override

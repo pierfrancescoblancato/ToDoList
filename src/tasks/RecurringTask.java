@@ -22,7 +22,7 @@ public class RecurringTask extends Task {
 
     @Override
     public String toString() {
-        return "RECURRING;" + getTitle() + ";" + getDescription() + ";" +
+        return "RECURRING;" + getTitle() + ";" + (getDescription() == null ? "" : getDescription()) + ";" +
                 getScheduledDateTime() + ";" + getPriority() + ";" +
                 getTaskStatus() + ";" + isFavorites() + ";" + getFrequency();
     }
@@ -31,7 +31,7 @@ public class RecurringTask extends Task {
     public boolean equals(Object o) {
         if (!(o instanceof RecurringTask that)) return false;
         if (!super.equals(o)) return false;
-        return frequency == that.frequency;
+        return Objects.equals(frequency, that.frequency);
     }
 
     @Override

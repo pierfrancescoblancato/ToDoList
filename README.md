@@ -89,10 +89,6 @@ Titles and descriptions must not contain `;`.
 
 ### Notes and known issues
 
-- **Duplicate detection does not work:** `Task.equals()` compares `scheduledDateTime` with `==`, which compares object references, not values. Use `Objects.equals(...)`. The same problem is in `UrgentTask` (`deadline`) and `RecurringTask` (`frequency`, a `String`).
-- **Saving appends to the file:** `FileWriter(FILENAME, true)` adds the whole list at the end each time, so the file fills up with duplicates (see the saved `task` file). Use `false` to overwrite.
-- **Loading urgent tasks:** `TaskManagementFile` reads the deadline from `p[3]` (the scheduled date) instead of `p[7]`. Every loaded urgent task gets its scheduled date as its deadline.
-- **Empty descriptions:** a `null` description is saved as the text `null`.
 - **Main also opens the GUI:** `Main` starts the GUI and then runs console tests on a separate `ToDoList`, so the two do not share data. The tasks loaded from file in `Main` are not used.
 - **Task counter:** `Task.taskCount` only increases and does not go down when tasks are removed.
 
@@ -187,10 +183,6 @@ Titoli e descrizioni non devono contenere `;`.
 
 ### Note e problemi noti
 
-- **Il rilevamento dei duplicati non funziona:** `Task.equals()` confronta `scheduledDateTime` con `==`, che confronta i riferimenti agli oggetti e non i valori. Usa `Objects.equals(...)`. Lo stesso problema c'è in `UrgentTask` (`deadline`) e `RecurringTask` (`frequency`, una `String`).
-- **Il salvataggio aggiunge in coda:** `FileWriter(FILENAME, true)` accoda l'intera lista ogni volta, quindi il file si riempie di duplicati (si vede nel file `task` salvato). Con `false` il file viene sovrascritto.
-- **Caricamento delle attività urgenti:** `TaskManagementFile` legge la scadenza da `p[3]` (la data pianificata) invece che da `p[7]`. Ogni attività urgente caricata riceve la data pianificata come scadenza.
-- **Descrizioni vuote:** una descrizione `null` viene salvata come testo `null`.
 - **`Main` apre anche la GUI:** `Main` avvia la GUI e poi esegue test da console su un'altra `ToDoList`, quindi i due non condividono i dati. Le attività caricate da file in `Main` non vengono usate.
 - **Contatore delle attività:** `Task.taskCount` aumenta soltanto e non scende quando si rimuovono attività.
 
