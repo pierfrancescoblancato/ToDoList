@@ -1,5 +1,3 @@
 TASK;Buy milk;Get semi-skimmed milk;2026-01-13T10:30;LOW;COMPLETED;false
 URGENT;Study Java;Review inheritance and polymorphism;2026-06-13T10:30;HIGH;IN_PROGRESS;true;2026-06-13T10:30
-TASK;Buy milk;Get semi-skimmed milk;2026-01-13T10:30;LOW;COMPLETED;false
-URGENT;Study Java;Review inheritance and polymorphism;2026-06-13T10:30;HIGH;IN_PROGRESS;true;2026-06-13T10:30
 TASK;buy milk;;2026-07-21T12:03;LOW;PENDING;true

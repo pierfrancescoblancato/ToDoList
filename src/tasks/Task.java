@@ -99,7 +99,7 @@ public class Task {
 
     @Override
     public String toString() {
-        return "TASK;" + getTitle() + ";" + getDescription() + ";" +
+        return "TASK;" + getTitle() + ";" + (getDescription() == null ? "" : getDescription()) + ";" +
                 getScheduledDateTime() + ";" + getPriority() + ";" +
                 getTaskStatus() + ";" + isFavorites();
     }
@@ -107,7 +107,7 @@ public class Task {
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Task task)) return false;
-        return scheduledDateTime == task.scheduledDateTime
+        return Objects.equals(scheduledDateTime, task.scheduledDateTime)
                 && Objects.equals(title, task.title)
                 && Objects.equals(description, task.description);
     }
